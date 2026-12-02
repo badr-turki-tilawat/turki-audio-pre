@@ -14,6 +14,7 @@ jobs:
         run: |
           mkdir -p audio
           gh release download a1 -R "$GITHUB_REPOSITORY" -D audio --clobber
+          gh release download a2 -R "$GITHUB_REPOSITORY" -D audio --clobber
           cd audio
           for f in *; do n=$(echo "$f" | sed -E 's/^[0-9]+-//'); [ "$f" != "$n" ] && mv -n "$f" "$n"; done
           ls | wc -l; du -sh .
